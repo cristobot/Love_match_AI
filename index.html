@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>LoveMatchAI - Analyse de Compatibilité Amoureuse par Prénom</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="phase-1">
+  <!-- Animated Background Elements (Phase 1) -->
+  <div class="floating-hearts" id="floating-hearts"></div>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="rose-petals" id="rose-petals"></div>
+
+  <!-- Audio Elements - Online Royalty-Free Sources -->
+  <!-- 
+    IMPORTANT: Replace these URLs with actual direct links to royalty-free audio files.
+    
+    How to get direct URLs:
+    1. Visit https://pixabay.com/music/ or https://mixkit.co/free-stock-music/
+    2. Search for: "romantic ambient", "suspense drone", "glitch static", "happy playful", "pop chime"
+    3. Download the file and host it, OR use the direct CDN link if available
+    4. Replace the src URLs below
+    
+    Alternative: Use these working test URLs (replace with better quality tracks):
+  -->
+  <!-- Phase 1: Romantic Ambient Music (Soft, warm, non-intrusive, ~30% volume) -->
+  <audio id="audio-romantic" preload="auto" loop>
+    <!-- Replace URL: Search "romantic ambient" on https://pixabay.com/music/ or https://mixkit.co/free-stock-music/ -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <!-- Phase 2: Suspense Ambient (Slow, tense, heartbeat-like, ~40% volume) -->
+  <audio id="audio-suspense" preload="auto" loop>
+    <!-- Replace URL: Search "suspense ambient drone" on audio sites -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+  <!-- Phase 3: Glitch Sound Effect (Short, sharp, static burst ~0.5-1.5s, ~70% volume) -->
+  <audio id="audio-glitch" preload="auto">
+    <!-- Replace URL: Search "glitch static burst" on https://pixabay.com/sound-effects/ or https://mixkit.co/free-sound-effects/ -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+  </audio>
+  <!-- Phase 4: Happy/Playful Music (Light, cheerful, upbeat, ~35% volume) -->
+  <audio id="audio-humor" preload="auto" loop>
+    <!-- Replace URL: Search "happy playful" on music sites -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+  </audio>
+  <!-- Phase 4: Pop/Chime Sound for Emoji Reveal (Short, playful ~0.3-0.8s, ~50% volume) -->
+  <audio id="audio-pop" preload="auto">
+    <!-- Replace URL: Search "pop chime" on sound effect sites -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Mute/Unmute Toggle Button -->
+  <button id="audio-toggle" class="audio-toggle" aria-label="Toggle audio">
+    <span class="audio-icon">🔊</span>
+  </button>
+
+  <main id="main-container" class="main-container">
+    <!-- Phase 1: Landing Section - Trust & Romance -->
+    <section id="landing-section" class="landing-section fade-in">
+      <div class="heart-icon">💕</div>
+      <h1 class="app-title">LoveMatchAI</h1>
+      <p class="app-subtitle">
+        Analyse Professionnelle de Compatibilité Amoureuse
+      </p>
+      <p class="app-description">
+        Notre algorithme d'IA analyse la compatibilité émotionnelle entre les prénoms pour révéler votre destinée amoureuse. Basé sur des années de recherche scientifique.
+      </p>
+      
+      <!-- Testimonials Grid - 4 Stories -->
+      <h2 class="testimonials-title">Ils ont trouvé l'amour grâce à LoveMatchAI</h2>
+      <div class="testimonials-grid-landing">
+        <div class="testimonial-card-square floating">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face" alt="Sophie" class="testimonial-photo">
+          <h3 class="testimonial-name">Sophie, 29 ans</h3>
+          <p class="testimonial-story">"J'ai utilisé LoveMatchAI et j'ai découvert que les prénoms Emmanuel, Cyrille et Camille étaient très compatibles avec le mien. Quelques semaines plus tard, j'ai rencontré Emmanuel dans un café. Nous nous sommes mis en couple et ça a vraiment marché entre nous ! Nous sommes ensemble depuis 2 ans maintenant."</p>
+          <div class="testimonial-rating">⭐⭐⭐⭐</div>
+        </div>
+        
+        <div class="testimonial-card-square floating delay-1">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="Thomas" class="testimonial-photo">
+          <h3 class="testimonial-name">Thomas, 31 ans</h3>
+          <p class="testimonial-story">"Grâce à cette plateforme, j'ai appris que les prénoms Juliana, Espéranza et Antoinette correspondaient parfaitement à mon profil. J'ai rencontré Juliana lors d'un événement professionnel. Quand j'ai appris son prénom, j'ai su que c'était le bon ! Nous sommes fiancés depuis 6 mois."</p>
+          <div class="testimonial-rating">⭐⭐⭐⭐</div>
+        </div>
+        
+        <div class="testimonial-card-square floating delay-2">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face" alt="Marie" class="testimonial-photo">
+          <h3 class="testimonial-name">Marie, 27 ans</h3>
+          <p class="testimonial-story">"LoveMatchAI m'a révélé que les prénoms Pierre, Julien et Alexandre étaient mes meilleures correspondances. J'ai fait confiance à l'algorithme et j'ai rencontré Pierre sur une app de rencontre. Dès le premier rendez-vous, j'ai su que c'était lui. Nous vivons ensemble depuis 1 an !"</p>
+          <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+        
+        <div class="testimonial-card-square floating delay-3">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" alt="Alexandre" class="testimonial-photo">
+          <h3 class="testimonial-name">Alexandre, 40 ans</h3>
+          <p class="testimonial-story">"J'étais sceptique au début, mais j'ai testé l'application. Les prénoms compatibles étaient Sarah, Julie et Amélie. J'ai rencontré Sarah au travail et quand j'ai découvert son prénom, j'ai pensé à LoveMatchAI. Nous sommes en couple depuis 8 mois et tout se passe à merveille !"</p>
+          <div class="testimonial-rating">⭐⭐⭐</div>
+        </div>
+      </div>
+
+      <button id="start-analysis-btn" class="btn btn-romantic pulse-glow">
+        <span class="btn-heart">💖</span>
+        Démarrer l'analyse
+        <span class="btn-heart">💖</span>
+      </button>
+    </section>
+
+    <!-- Phase 1: Form Section -->
+    <section id="form-section" class="form-section hidden">
+      <div class="form-header">
+        <h2 class="form-title">Informations pour l'analyse</h2>
+        <p class="form-subtitle">Notre algorithme analyse la compatibilité émotionnelle des prénoms</p>
+      </div>
+      <form id="compatibility-form" class="compatibility-form" autocomplete="off">
+        <!-- Dynamic form content -->
+      </form>
+    </section>
+
+    <!-- Phase 2: Loading Section - Suspense -->
+    <section id="loading-section" class="loading-section hidden">
+      <div class="heart-loader">
+        <div class="heart-pulse"></div>
+        <div class="heart-pulse delay-1"></div>
+        <div class="heart-pulse delay-2"></div>
+      </div>
+      <div class="loading-content" role="status" aria-live="polite">
+        <p class="loading-text" id="loading-text">Analyse en cours...</p>
+      </div>
+    </section>
+
+    <!-- Phase 3: Shock Section - Dark & Terrifying -->
+    <section id="shock-section" class="shock-section hidden">
+      <div class="glitch-overlay"></div>
+      <div class="shock-content">
+        <div class="glitch-text" data-text="Qu'est-ce que tu pensais ?">Qu'est-ce que tu pensais ?</div>
+        <div class="shock-message" id="shock-message">
+          <!-- Dynamic message based on gender -->
+        </div>
+        <div class="shock-warning">
+          Désolé... tu es sur la mauvaise plateforme.
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 4: Reveal Section - Humor -->
+    <section id="reveal-section" class="reveal-section hidden">
+      <div class="reveal-content">
+        <div class="reveal-emoji">😂😂😂😂</div>
+        <h2 class="reveal-title">C'était un prank !</h2>
+        <p class="reveal-message">
+          Tu pensais vraiment qu'on pouvait trouver l'amour avec un algorithme ? 😂
+        </p>
+        <p class="reveal-submessage">
+          Partage cette expérience avec tes amis et fais-leur vivre la même émotion ! 🎭
+        </p>
+        <button class="btn btn-share-viral" id="share-prank-btn">
+          📱 Partager ce prank
+        </button>
+        <button class="btn btn-reload" onclick="window.location.reload()">
+          🔄 Recommencer
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
